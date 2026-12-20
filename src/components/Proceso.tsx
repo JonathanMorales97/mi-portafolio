@@ -11,6 +11,7 @@ const pasos = [
 export default function Proceso() {
   return (
     <section id="proceso" className="section container">
+      <span className="section-num">04 / PROCESO</span>
       <h2>Cómo trabajamos</h2>
       <p className="section-lead">Cuatro pasos claros, sin sorpresas.</p>
       <Camino>

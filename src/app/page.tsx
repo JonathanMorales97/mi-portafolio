@@ -13,11 +13,13 @@ export default function Home() {
       <HeroZoom />
       <Servicios />
       <section id="demo" className="section container">
+        <span className="section-num">02 / CRM</span>
         <h2>Así se vería tu CRM</h2>
         <p className="section-lead">Una vista real de lo que podemos construir para tu negocio.</p>
         <Reveal><CrmMockup /></Reveal>
       </section>
       <section id="demo-erp" className="section container">
+        <span className="section-num">03 / ERP</span>
         <h2>Así se vería tu ERP</h2>
         <p className="section-lead">Inventario, contabilidad y pedidos en un solo lugar.</p>
         <Reveal><ErpMockup /></Reveal>

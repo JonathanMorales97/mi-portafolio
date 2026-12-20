@@ -13,6 +13,8 @@
   --header-bg: #0a0a0be6;
   --accent: #ff8a3d;
   /* naranja metálico */
+  --accent-2: #1f6f78;
+  /* azul petróleo */
   --accent-light: #ffb27a;
   --accent-deep: #c85c18;
   --on-accent: #1a0d04;
@@ -32,8 +34,12 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   line-height: 1.6;
+}
+h1, h2, h3 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  letter-spacing: -0.02em;
 }
 
 a {
@@ -42,12 +48,21 @@ a {
 }
 
 .container {
-  width: min(100% - 2rem, 72rem);
+  width: min(100% - 2rem, 120rem);
   margin-inline: auto;
 }
 
 .section {
   padding-block: 4rem;
+}
+.section-num {
+  display: inline-block;
+  color: var(--accent-2);
+  font-family: var(--font-inter), monospace;
+  font-size: .75rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  margin-bottom: .5rem;
 }
 
 .site-header {
@@ -280,12 +295,6 @@ a {
   box-shadow: 0 14px 30px -14px #ff8a3d66;
 }
 
-.rocket {
-  width: 2rem;
-  height: 2rem;
-  overflow: visible;
-}
-
 .rocket-body {
   fill: none;
   stroke: var(--accent);
@@ -308,7 +317,7 @@ a {
   animation: flame .45s ease-in-out infinite alternate;
 }
 
-.card:hover .rocket {
+.card:hover svg.rocket {
   animation: rocketFloat .9s ease-in-out infinite alternate;
 }
 
@@ -480,12 +489,11 @@ a {
   height: 3.5rem;
 }
 
-.rocket {
+svg.rocket {
   width: 3.25rem;
   height: 3.25rem;
   overflow: visible;
 }
-
 .card-icon {
   display: grid;
   place-items: center;
@@ -1021,4 +1029,45 @@ a {
   .crt-stats { grid-template-columns: 1fr; }
   .crt-cuerpo { grid-template-columns: 1fr; }
   .crt-foto { width: 8rem; height: 10rem; }
+}
+
+
+
+/* Bento */
+.bento-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.bento {
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.bento:hover,
+.bento:focus-within {
+  z-index: 5;
+}
+
+.bento .card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.bento:hover .card,
+.bento:focus-within .card {
+  transform: scale(1.15);
+  border-color: var(--accent);
+  box-shadow: 0 28px 60px -20px #000, 0 0 0 1px var(--accent);
+}
+
+@media (max-width: 640px) {
+  .container { width: min(100% - 1.5rem, 120rem); }
+  .bento-grid { grid-template-columns: 1fr; }
 }
