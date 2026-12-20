@@ -5,6 +5,7 @@ const links = [
   { href: "/#proyectos", label: "Proyectos" },
   { href: "/#proceso", label: "Proceso" },
   { href: "/#contacto", label: "Contacto" },
+  { href: "/blog", label: "Blog" },
 ];
 
 export default function Navbar() {

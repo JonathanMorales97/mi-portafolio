@@ -37,6 +37,26 @@ export default defineConfig({
           { type: 'boolean', name: 'destacado', label: 'Destacado' },
         ],
       },
+      {
+        name: 'blog',
+        label: 'Blog',
+        path: 'content/blog',
+        format: 'md',
+        fields: [
+          { type: 'string', name: 'titulo', label: 'Título', isTitle: true, required: true },
+          { type: 'string', name: 'resumen', label: 'Resumen', required: true },
+          { type: 'datetime', name: 'fecha', label: 'Fecha' },
+          {
+            type: 'string',
+            name: 'contenido',
+            label: 'Contenido',
+            ui: { component: 'textarea' },
+          },
+        ],
+      },
     ],
+
   },
+
+
 });

@@ -1071,3 +1071,71 @@ svg.rocket {
   .container { width: min(100% - 1.5rem, 120rem); }
   .bento-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Blog */
+.blog-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.blog-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.blog-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 30px -14px #ff8a3d66;
+}
+
+.blog-fecha {
+  color: var(--accent-2);
+  font-size: .8rem;
+}
+
+.blog-card h2 {
+  margin-top: .4rem;
+  font-size: 1.4rem;
+}
+
+.blog-card p {
+  color: var(--muted);
+  margin-top: .5rem;
+}
+
+.blog-leer {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.blog-volver {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.blog-articulo { max-width: 70ch; }
+
+.blog-meta {
+  color: var(--accent-2);
+  font-size: .85rem;
+  margin-top: .5rem;
+}
+
+.blog-cuerpo {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.blog-cuerpo p {
+  line-height: 1.8;
+}
