@@ -23,12 +23,9 @@ export default function Reveal({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true);
-          observer.unobserve(el); // se revela una sola vez
-        }
+        setShown(entry.isIntersecting);
       },
-      { threshold: 0.15 }
+      { threshold: 0.2, rootMargin: '0px 0px -10% 0px' }
     );
 
     observer.observe(el);
