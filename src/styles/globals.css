@@ -1220,14 +1220,10 @@ svg.rocket {
 
 .fp-pantalla {
   height: 100%;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 2.4rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
-
 .fp-barra {
   display: flex;
   align-items: center;
@@ -1323,10 +1319,9 @@ svg.rocket {
 .fp-burbuja {
   font-size: .62rem;
   line-height: 1.4;
-  color: var(--text);
-  background: #ffffff0d;
-  border-radius: .7rem;
-  padding: .6rem;
+  color: var(--muted);
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .fp-estado {
