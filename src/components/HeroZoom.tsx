@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import SplitText from '@/component/SplitText';
+import DarkVeil from '@/component/DarkVeil';
 
 export default function HeroZoom() {
     const ref = useRef<HTMLDivElement>(null);
@@ -48,6 +50,17 @@ export default function HeroZoom() {
     return (
         <div ref={ref} id="inicio" className="zoom-wrap">
             <div className="zoom-stage" >
+                <div className="hero-fondo">
+                    <DarkVeil
+                        color="#1f6f78"
+                        speed={0.3}
+                        opacity={0.16}
+                        grain={0.012}
+                        glow={0.2}
+                        mouseInteraction={false}
+                        intro={false}
+                    />
+                </div>
                 <div
                     className="crt-zoom"
                     style={{
@@ -58,7 +71,7 @@ export default function HeroZoom() {
                     <div className="crt">
                         <div className="crt-pantalla">
                             <div className="crt-ui">
-                            <div className="crt-lineas" />
+                                <div className="crt-lineas" />
                                 <div className="crt-tabs">
                                     <span className="activo">PERFIL</span>
                                 </div>
@@ -66,7 +79,17 @@ export default function HeroZoom() {
                                 <div className="crt-cuerpo">
                                     <div className="crt-datos">
                                         <p className="crt-hi">Hi there.</p>
-                                        <p className="crt-nombre">JONATHAN</p>
+                                        <SplitText
+                                            text="JONATHAN"
+                                            tag="p"
+                                            className="crt-nombre"
+                                            splitType="chars"
+                                            trigger="load"
+                                            effect="rise"
+                                            delay={45}
+                                            duration={0.8}
+                                            accentColor="#ff8a3d"
+                                        />                                        
                                         <p className="crt-rol">SOFTWARE ENGINEER</p>
                                         <p className="crt-rol">FULL STACK DEVELOPER</p>
                                         <p className="crt-desc">Aquí escribes tu pequeña descripción de perfil.</p>
