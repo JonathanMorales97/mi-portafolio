@@ -1,7 +1,9 @@
 {
   "buildPath": "comp",
   "detector": {
-    "ignoreRules": [],
+    "ignoreRules": [
+      "marquee"
+    ],
     "ignoreFiles": [],
     "ignoreValues": [
       {

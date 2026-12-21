@@ -1,6 +1,7 @@
 ---
 titulo: Digitalizar un negocio en Quito
 resumen: Pasos simples para dejar atrás el papeleo y trabajar con datos
+fecha: 2026-12-20T15:45:40.635Z
 contenido: |-
   Primero y los mas importantes es definir las reglas de tu negocio, es decir las condiciones incondicionales que siempre se deben cumplir.
 

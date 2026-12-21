@@ -7,6 +7,9 @@ import Footer from "@/components/Footer";
 import Intro from "@/components/Intro";
 import LetterGlitch from "@/component/LetterGlitch";
 import ServicesMarquee from "@/components/ServicesMarquee";
+import { GoogleAnalytics } from "@next/third-parties/google";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -21,9 +24,32 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Jonathan Morales | Desarrollador Full Stack en Quito",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Jonathan Morales | Desarrollador Full Stack en Quito",
+    template: "%s | Jonathan Morales",
+  },
   description:
     "Creo CRM, ERP, páginas web y aplicaciones full stack para digitalizar negocios en Quito, Ecuador.",
+  keywords: [
+    "desarrollador full stack Quito",
+    "CRM Ecuador",
+    "ERP para negocios",
+    "páginas web Quito",
+    "digitalización de negocios",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "es_EC",
+    url: "/",
+    siteName: "Jonathan Morales",
+    title: "Jonathan Morales | Desarrollador Full Stack en Quito",
+    description:
+      "CRM, ERP, páginas web y apps full stack para digitalizar negocios en Quito.",
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -49,12 +75,29 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             intro={false}
           />
         </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ProfessionalService",
+              name: "Jonathan Morales",
+              description: "Desarrollo CRM, ERP, páginas web y aplicaciones full stack en Quito, Ecuador.",
+              url: siteUrl,
+              areaServed: { "@type": "City", name: "Quito", addressCountry: "EC" },
+              knowsAbout: ["CRM", "ERP", "Desarrollo web", "Aplicaciones full stack", "Digitalización"],
+            }),
+          }}
+        />
         <Intro />
         <Navbar />
         <ServicesMarquee />
         <main>{children}</main>
         <Footer />
       </body>
+      {process.env.NEXT_PUBLIC_GA_ID ? (
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+      ) : null}
     </html>
   );
 }

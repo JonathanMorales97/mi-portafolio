@@ -1,5 +1,6 @@
 import { WHATSAPP_URL } from "@/lib/contacto";
 import FormularioContacto from "./FormularioContacto";
+import { WhatsappLink } from "./Analytics";
 
 export default function Contacto() {
   return (
@@ -7,14 +8,9 @@ export default function Contacto() {
       <h2>Hablemos</h2>
       <p className="section-lead">Cuéntame qué necesitas y te respondo por WhatsApp o correo.</p>
 
-      <a
-        className="button button-primary"
-        href={WHATSAPP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <WhatsappLink className="button button-primary" origin="contacto">
         Escribirme por WhatsApp
-      </a>
+      </WhatsappLink>
 
       <div className="contacto-form-wrap">
         <h3>O escríbeme aquí</h3>

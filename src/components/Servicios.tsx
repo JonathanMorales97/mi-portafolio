@@ -1,4 +1,3 @@
-import { WHATSAPP_URL } from "@/lib/contacto";
 import Reveal from "./Reveal";
 import Rocket from "./Rocket";
 import CrmIcon from "./icons/CrmIcon";
@@ -6,6 +5,7 @@ import ErpIcon from "./icons/ErpIcon";
 import WebIcon from "./icons/WebIcon";
 import FullStackIcon from "./icons/FullStackIcon";
 import SplitText from "@/component/SplitText";
+import { WhatsappLink } from "./Analytics";
 
 function Icono({ id }: { id: string }) {
   if (id === "crm") return <CrmIcon />;
@@ -49,14 +49,7 @@ export default function Servicios() {
                 className="card-title"
               />
               <p>{s.texto}</p>
-              <a
-                className="card-link"
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Quiero esto →
-              </a>
+              <WhatsappLink className="card-link" origin={s.id}>Quiero esto →</WhatsappLink>
             </article>
           </Reveal>
         ))}

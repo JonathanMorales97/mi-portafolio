@@ -3,6 +3,10 @@
 import { useActionState, useState } from 'react';
 import { enviarContacto, type ContactState } from '@/app/actions';
 import FormPhone from './FormPhone';
+import { sendGAEvent } from "@next/third-parties/google";
+import { useEffect } from "react";
+
+
 
 const initialState: ContactState = { ok: false, message: '' };
 const campos = ['nombre', 'negocio', 'correo', 'servicio', 'mensaje'];
@@ -10,6 +14,14 @@ const campos = ['nombre', 'negocio', 'correo', 'servicio', 'mensaje'];
 export default function FormularioContacto() {
   const [state, action, pending] = useActionState(enviarContacto, initialState);
   const [valores, setValores] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    if (state.ok) {
+      sendGAEvent("event", "form_submit_success", {
+        servicio: valores.servicio || "no_especificado",
+      });
+    }
+  }, [state.ok, valores.servicio]);
 
   function medir(e: React.FormEvent<HTMLFormElement>) {
     const form = e.currentTarget;

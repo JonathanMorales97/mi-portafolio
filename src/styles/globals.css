@@ -20,6 +20,8 @@
   --accent-deep: #c85c18;
   --on-accent: #1a0d04;
   /* texto encima del naranja */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 * {
@@ -135,10 +137,6 @@ a {
   transition: transform .15s ease, box-shadow .15s ease;
 }
 
-.button:hover {
-  transform: translateY(-2px);
-}
-
 .button-primary {
   background: var(--accent);
   color: var(--on-accent);
@@ -146,6 +144,37 @@ a {
 
 .button-secondary {
   border: 1px solid var(--border-strong);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    transform: translateY(-2px);
+  }
+
+  .button-primary:hover {
+    box-shadow: 0 10px 24px -10px #ff8a3d99;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 30px -14px #ff8a3d66;
+  }
+
+  .card:hover .rocket-flame { animation: flame .45s ease-in-out infinite alternate; }
+  .card:hover svg.rocket { animation: rocketFloat .9s ease-in-out infinite alternate; }
+  .card:hover .crm-line,
+  .card:hover .crm-pen,
+  .card:hover .gear-a,
+  .card:hover .gear-b,
+  .card:hover .web-meridiano,
+  .card:hover .web-pointer,
+  .card:hover .fs-arrow { animation-play-state: running; }
+}
+
+.button:active {
+  transform: scale(.97);
+  transition: transform 160ms var(--ease-out);
 }
 
 .site-footer {
@@ -224,15 +253,15 @@ a {
 }
 
 .hero h1 {
-  animation: riseIn .7s ease both;
+  animation: riseIn .7s var(--ease-out) both;
 }
 
 .hero p {
-  animation: riseIn .7s ease .12s both;
+  animation: riseIn .7s var(--ease-out) .12s both;
 }
 
 .hero-actions {
-  animation: riseIn .7s ease .24s both;
+  animation: riseIn .7s var(--ease-out) .24s both;
 }
 
 @keyframes riseIn {
@@ -253,14 +282,10 @@ a {
   }
 }
 
-.button-primary:hover {
-  box-shadow: 0 10px 24px -10px #ff8a3d99;
-}
-
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity .6s ease, transform .6s ease;
+  transition: opacity .6s var(--ease-out), transform .6s var(--ease-out);
 }
 
 .reveal.is-visible {
@@ -271,12 +296,6 @@ a {
 
 .card {
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  border-color: var(--accent);
-  box-shadow: 0 14px 30px -14px #ff8a3d66;
 }
 
 .rocket-body {
@@ -298,11 +317,6 @@ a {
 .rocket-flame {
   fill: var(--accent);
   transform-origin: 12px 20px;
-  animation: flame .45s ease-in-out infinite alternate;
-}
-
-.card:hover svg.rocket {
-  animation: rocketFloat .9s ease-in-out infinite alternate;
 }
 
 @keyframes flame {
@@ -337,7 +351,7 @@ a {
   justify-items: center;
   gap: 1.25rem;
   background: #050506;
-  animation: introOut .5s ease 1.3s forwards;
+  animation: introOut .5s var(--ease-out) 1.3s forwards;
 }
 
 .intro-grid {
@@ -403,7 +417,7 @@ a {
   display: block;
   height: 100%;
   background: linear-gradient(90deg, var(--accent-deep), var(--accent), var(--accent-light));
-  animation: load 1.6s ease forwards;
+  animation: load 1.6s linear forwards;
 }
 
 @keyframes spin {
@@ -447,19 +461,46 @@ a {
 
 
 @media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
+  .hero h1,
+  .hero p,
+  .hero-actions,
+  .reveal.is-visible .mock-stat,
+  .reveal.is-visible .mock-row {
+    animation: none;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
+  .rocket-flame,
+  .card:hover svg.rocket,
+  .crm-line,
+  .crm-pen,
+  .gear-a,
+  .gear-b,
+  .web-meridiano,
+  .web-pointer,
+  .fs-arrow,
+  .crt,
+  .marquee-track {
+    animation: none !important;
   }
+
+  .button,
+  .card,
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    transition: border-color 160ms ease,
+                color 160ms ease,
+                background-color 160ms ease,
+                box-shadow 160ms ease;
+  }
+
+  .contact-form > label,
+  .contact-form > .form-row,
+  .fp-tarjeta, .fp-fila, .fp-chip, .fp-burbuja, .fp-estado,
+  .fp-estado.on .fp-check,
+  .form-ok, .form-error { animation: none; transform: none; filter: none; }
 }
 
 .icon {
@@ -500,6 +541,7 @@ svg.rocket {
   stroke-dasharray: 24;
   stroke-dashoffset: 24;
   animation: escribir 2.4s ease-in-out infinite;
+  animation-play-state: paused;
 }
 
 .crm-line.l2 {
@@ -513,6 +555,7 @@ svg.rocket {
 .crm-pen {
   fill: var(--accent);
   animation: pluma 2.4s ease-in-out infinite;
+  animation-play-state: paused;
 }
 
 @keyframes escribir {
@@ -565,10 +608,12 @@ svg.rocket {
 
 .gear-a {
   animation: spin 6s linear infinite;
+  animation-play-state: paused;
 }
 
 .gear-b {
   animation: spinRev 5s linear infinite;
+  animation-play-state: paused;
 }
 
 .gear circle,
@@ -603,10 +648,12 @@ svg.rocket {
   transform-box: fill-box;
   transform-origin: center;
   animation: rotarMeridiano 5s linear infinite;
+  animation-play-state: paused;
 }
 .web-pointer {
   fill: none; stroke: var(--accent-light); stroke-width: 1.6;
   animation: senalar 1.2s ease-in-out infinite alternate;
+  animation-play-state: paused;
 }
 .web-https {
   fill: var(--accent-light);
@@ -640,6 +687,7 @@ svg.rocket {
   stroke-dasharray: 14;
   stroke-dashoffset: 14;
   animation: flujo 1.6s linear infinite;
+  animation-play-state: paused;
 }
 
 .fs-arrow.a2 {
@@ -831,7 +879,7 @@ svg.rocket {
 
 .reveal.is-visible .mock-stat,
 .reveal.is-visible .mock-row {
-  animation: mockIn .5s ease both;
+  animation: mockIn .5s var(--ease-out) both;
 }
 
 .mock-tag.alerta {
@@ -1152,6 +1200,9 @@ svg.rocket {
   font: inherit;
   font-size: .85rem;
   line-height: 1.3;
+  transition: border-color 160ms var(--ease-out),
+              box-shadow 160ms var(--ease-out),
+              background-color 160ms var(--ease-out);
 }
 
 .contact-form textarea {
@@ -1164,7 +1215,9 @@ svg.rocket {
 .contact-form textarea:focus {
   outline: none;
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px #ff8a3d26;
 }
+.contact-form label:focus-within { color: var(--accent); }
 
 .contact-form button {
   justify-self: start;
@@ -1176,6 +1229,19 @@ svg.rocket {
   opacity: 1;
 }
 
+.contact-form > label,
+.contact-form > .form-row {
+  animation: fieldIn 320ms var(--ease-out) both;
+}
+.contact-form > .form-row:nth-of-type(1) { animation-delay: 0ms; }
+.contact-form > .form-row:nth-of-type(2) { animation-delay: 40ms; }
+.contact-form > label:nth-of-type(1) { animation-delay: 80ms; }
+
+@keyframes fieldIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
 .form-ok {
   color: #7cff6b;
   font-size: .9rem;
@@ -1184,6 +1250,23 @@ svg.rocket {
 .form-error {
   color: #ff7a7a;
   font-size: .9rem;
+}
+
+.button:disabled { opacity: .75; cursor: wait; }
+.button:disabled::after {
+  content: "";
+  width: .8rem;
+  height: .8rem;
+  margin-left: .4rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+.form-ok, .form-error { animation: msgIn 200ms var(--ease-out) both; }
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
 }
 
 .honeypot {
@@ -1261,6 +1344,15 @@ svg.rocket {
 .fp-chip { font-size: .68rem; }
 .fp-burbuja { font-size: .68rem; }
 .fp-estado { font-size: .72rem; }
+
+.fp-tarjeta, .fp-fila, .fp-chip, .fp-burbuja, .fp-estado {
+  opacity: .35;
+  filter: blur(2px);
+  transform: translateY(4px);
+  transition: opacity 180ms var(--ease-out),
+              filter 180ms var(--ease-out),
+              transform 180ms var(--ease-out);
+}
 
 .fp-tarjeta.on,
 .fp-fila.on,
@@ -1348,6 +1440,12 @@ svg.rocket {
 }
 
 .fp-estado.on .fp-check { background: var(--accent-2); }
+
+@keyframes fpCheck {
+  from { transform: scale(.9); }
+  to   { transform: scale(1); }
+}
+.fp-estado.on .fp-check { animation: fpCheck 160ms var(--ease-out) both; }
 
 @media (max-width: 900px) {
   .contacto-dos-columnas { grid-template-columns: 1fr; }

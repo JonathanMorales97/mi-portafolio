@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return { title: "Artículo no encontrado" };
 
   return {
-    title: `${post.titulo} | Jonathan Morales`,
+    title: post.titulo,
     description: post.resumen,
   };
 }

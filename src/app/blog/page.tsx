@@ -1,9 +1,9 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/blog";
+import { BlogCardLink } from "@/components/Analytics";
 
 export const metadata: Metadata = {
-  title: "Blog | Jonathan Morales",
+  title: "Blog",
   description: "Ideas y notas sobre desarrollo web, CRM, ERP y digitalización.",
 };
 
@@ -18,12 +18,17 @@ export default async function BlogPage() {
 
       <div className="blog-list">
         {posts.map((post) => (
-          <Link key={post.slug} href={`/blog/${post.slug}`} className="blog-card">
+          <BlogCardLink
+            key={post.slug}
+            href={`/blog/${post.slug}`}
+            className="blog-card"
+            titulo={post.titulo}
+          >
             <span className="blog-fecha">{post.fecha}</span>
             <h2>{post.titulo}</h2>
             <p>{post.resumen}</p>
             <span className="blog-leer">Leer artículo →</span>
-          </Link>
+          </BlogCardLink>
         ))}
       </div>
     </section>
