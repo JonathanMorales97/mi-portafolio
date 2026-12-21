@@ -5,6 +5,7 @@ import CrmIcon from "./icons/CrmIcon";
 import ErpIcon from "./icons/ErpIcon";
 import WebIcon from "./icons/WebIcon";
 import FullStackIcon from "./icons/FullStackIcon";
+import SplitText from "@/component/SplitText";
 
 function Icono({ id }: { id: string }) {
   if (id === "crm") return <CrmIcon />;
@@ -26,7 +27,6 @@ const servicios = [
 export default function Servicios() {
   return (
     <section id="servicios" className="section container">
-      <span className="section-num">01 / SERVICIOS</span>
       <h2>¿Qué necesitas hoy?</h2>
       <p className="section-lead">Toca uno y te llevo directo a cómo lo construyo.</p>
 
@@ -39,7 +39,15 @@ export default function Servicios() {
           >
             <article className="card">
               <span className="card-icon"><Icono id={s.id} /></span>
-              <h3>{s.titulo}</h3>
+              <SplitText
+                text={s.titulo}
+                tag="h3"
+                splitType="chars"
+                trigger="hover"
+                hoverEffect="wave"
+                accentColor="#ff8a3d"
+                className="card-title"
+              />
               <p>{s.texto}</p>
               <a
                 className="card-link"

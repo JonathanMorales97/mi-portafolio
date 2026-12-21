@@ -1,0 +1,21 @@
+{
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-21T00:52:07.802Z",
+        "reason": "Fuente de marca"
+      },
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "createdAt": "2026-12-21T00:52:12.788Z",
+        "reason": "Serif de marca"
+      }
+    ]
+  }
+}

@@ -1,17 +1,19 @@
+import ScrambleText from "./ScrambleText";
+
 const clientes = ["Ana Pérez", "Carlos Ruiz", "Lucía Mora", "Jorge Tapia"];
 
 export default function CrmMockup() {
   return (
     <div className="mock">
       <aside className="mock-side">
-        <span className="mock-logo">CRM</span>
+        <span className="mock-logo"><ScrambleText text="CRM" /></span>
         <span className="mock-nav active">Clientes</span>
         <span className="mock-nav">Ventas</span>
         <span className="mock-nav">Reportes</span>
       </aside>
       <div className="mock-main">
         <div className="mock-top">
-          <h4>Clientes</h4>
+          <h3>Clientes</h3>
           <span className="mock-btn">+ Nuevo</span>
         </div>
         <div className="mock-stats">

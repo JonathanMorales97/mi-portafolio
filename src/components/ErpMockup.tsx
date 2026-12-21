@@ -1,3 +1,5 @@
+import ScrambleText from "./ScrambleText";
+
 const productos = [
   { nombre: "Laptop Pro", stock: 12, estado: "OK" },
   { nombre: 'Monitor 24"', stock: 4, estado: "Bajo" },
@@ -11,7 +13,7 @@ export default function ErpMockup() {
   return (
     <div className="mock">
       <aside className="mock-side">
-        <span className="mock-logo">ERP</span>
+        <span className="mock-logo"><ScrambleText text="ERP" /></span>
         <span className="mock-nav active">Inventario</span>
         <span className="mock-nav">Contabilidad</span>
         <span className="mock-nav">Pedidos</span>
@@ -20,7 +22,7 @@ export default function ErpMockup() {
 
       <div className="mock-main">
         <div className="mock-top">
-          <h4>Inventario</h4>
+          <h3>Inventario</h3>
           <span className="mock-btn">+ Producto</span>
         </div>
 

@@ -4,7 +4,6 @@ import FormularioContacto from "./FormularioContacto";
 export default function Contacto() {
   return (
     <section id="contacto" className="section container">
-      <span className="section-num">05 / CONTACTO</span>
       <h2>Hablemos</h2>
       <p className="section-lead">Cuéntame qué necesitas y te respondo por WhatsApp o correo.</p>
 

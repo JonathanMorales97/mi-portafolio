@@ -36,9 +36,8 @@ export default function HeroZoom() {
         };
     }, []);
 
-    // Al cargar: 1.20 (pantalla gigante que se recorta). Al bajar: 0.55.
-    const zoom = Math.max(0, 1.20 - p * 0.8 - salida * 0.4);
-
+    // Al cargar: 1.0 (pantalla gigante que se recorta). Al bajar: 0.4.
+    const zoom = Math.max(0, 1.0 - p * 0.6 - salida * 0.4);
 
     // La base tiene altura 0 al inicio; el scroll la va "abriendo".
     const baseStyle = {
@@ -89,11 +88,11 @@ export default function HeroZoom() {
                                             delay={45}
                                             duration={0.8}
                                             accentColor="#ff8a3d"
-                                        />                                        
+                                        />
                                         <p className="crt-rol">SOFTWARE ENGINEER</p>
                                         <p className="crt-rol">FULL STACK DEVELOPER</p>
                                         <p className="crt-desc">Aquí escribes tu pequeña descripción de perfil.</p>
-                                        <p className="crt-cmd">user:~$ <span className="crt-cursor" /></p>
+                                        <p className="crt-cmd">user:~$</p>
                                     </div>
 
                                     <div className="crt-foto" role="img" aria-label="Foto de Jonathan" />
