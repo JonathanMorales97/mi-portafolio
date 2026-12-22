@@ -44,13 +44,11 @@ Combinación de cercanía local y trato directo con el desarrollador, junto con 
 - Idioma del sitio: español. Título y descripción enfocados en CRM, ERP, páginas web y apps full stack para digitalizar negocios en Quito.
 - Tono directo, cercano y práctico, orientado a que el negocio "trabaje menos y venda más" y a un proceso "sin sorpresas".
 - Llamado a la acción principal: hablar por WhatsApp; alternativa: formulario de contacto.
-- Asset existente: retrato personal en `public/images/yo-halftone.png`.
 
 ## Evidence on Hand
 
 - `content/proyectos/Sistema-de-inventario-para-ferreteria.md`: caso de ejemplo/placeholder, no verificado.
 - `content/blog/digitalizar-un-negocio-en-quito.md`: artículo de blog existente.
-- `public/images/yo-halftone.png`: retrato de Jonathan usado en el hero.
 - Mockups CRM y ERP en la home: demostración visual con datos ilustrativos.
 - Ausencias confirmadas: sin testimonios, precios, casos verificados ni métricas reales; no fabricar ninguno.
 
