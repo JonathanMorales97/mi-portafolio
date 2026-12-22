@@ -9,3 +9,4 @@ tina/__generated__
 .opencode/
 .claude/
 .cursor/
+tsconfig.tsbuildinfo

@@ -2,7 +2,7 @@ import Reveal from "./Reveal";
 import Camino from "./Camino";
 
 const pasos = [
-  { numero: "01", titulo: "Conversamos", texto: "Cuéntame tu problema por WhatsApp. Sin compromiso." },
+  { numero: "01", titulo: "Dialogamos", texto: "Cuéntame tu problema por WhatsApp. Sin compromiso." },
   { numero: "02", titulo: "Diagnóstico", texto: "Analizamos tu negocio y definimos qué digitalizar primero." },
   { numero: "03", titulo: "Propuesta", texto: "Te presento el plan, los tiempos y el costo. Manos a la obra." },
   { numero: "04", titulo: "Entrega y soporte", texto: "Publicamos, te capacito y te acompaño después del lanzamiento." },
