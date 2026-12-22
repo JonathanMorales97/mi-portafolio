@@ -68,6 +68,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             }),
           }}
         />
+        <div className="load-line" aria-hidden="true" />
         <Navbar />
         <ServicesMarquee />
         <main>{children}</main>

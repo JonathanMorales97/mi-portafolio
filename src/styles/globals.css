@@ -1805,19 +1805,29 @@ main,
 @media (max-width: 900px) {
   .digital-stage {
     place-items: start center;
-    padding-top: 72px;
+    padding-top: 56px;
   }
+
+  /* La columna no debe ensancharse por el hijo de 34rem */
   .digital-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
   }
+  .digital-copy,
+  .evolution {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .hero-stair {
-    font-size: clamp(2rem, 9vw, 3.1rem);
+    font-size: clamp(1.9rem, 8.4vw, 2.8rem);
+    line-height: .95;
   }
   .hero-stair .indent {
-    margin-left: min(88px, 18vw);
+    margin-left: min(76px, 18vw);
   }
   .hero-lead {
+    max-width: 100%;
     font-size: .88rem;
     margin-top: .75rem;
   }
@@ -1828,14 +1838,21 @@ main,
     padding: 12px 20px;
     font-size: .78rem;
   }
-  /* Escala todo el sistema de coordenadas rem para que quepa sin recortes */
+
+  /* Ancho ya escalado: 34rem × .62 = 21.1rem (~337 px), centrado y sin recortes */
   .evolution {
+    width: 21.1rem;
+    height: 16.2rem;
+    min-height: 0;
+    margin: .5rem auto 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .evo-scale {
+    position: relative;
     width: 34rem;
     height: 26rem;
-    min-height: 0;
-    margin-top: .5rem;
-    margin-bottom: -9.5rem;
     transform: scale(.62);
-    transform-origin: top center;
+    transform-origin: top left;
   }
 }

@@ -115,71 +115,73 @@ export default function HeroDigital() {
           </div>
 
           <div className="evolution">
-            {/* ACTO 0: Antes / Después */}
-            <div
-              className="ba-panel"
-              style={{
-                opacity: 1 - salirAntes,
-                transform: `translateY(${-24 * salirAntes}px)`,
-              }}
-              aria-hidden="true"
-            >
-              <div className="ba-card ba-before">
-                <span className="ba-label">ANTES · HERRAMIENTAS SUELTAS</span>
-                <div className="ba-hoja" aria-hidden="true">
-                  <span /><span /><span />
-                  <span /><span /><span />
-                </div>
-                <span className="ba-mess m1">Papel<small>Anotaciones</small></span>
-                <span className="ba-mess m2">Excel<small>Stock y ventas</small></span>
-                <span className="ba-mess m3">WhatsApp<small>Pedidos</small></span>
-              </div>
+            <div className="evo-scale">
+              {/* ACTO 0: Antes / Después */}
               <div
-                className="ba-card ba-after"
-                style={{ clipPath: `inset(0 ${100 - antes * 100}% 0 0)` }}
+                className="ba-panel"
+                style={{
+                  opacity: 1 - salirAntes,
+                  transform: `translateY(${-24 * salirAntes}px)`,
+                }}
+                aria-hidden="true"
               >
-                <span className="ba-label">DESPUÉS · UN SOLO SISTEMA</span>
-                <div className="ba-mini-grid">
-                  {modulos[producto].map((f) => (
-                    <div className="ba-mini" key={f.name}>
-                      <strong>{f.name}</strong>
-                      <small>{f.detalle}</small>
-                    </div>
-                  ))}
+                <div className="ba-card ba-before">
+                  <span className="ba-label">ANTES · HERRAMIENTAS SUELTAS</span>
+                  <div className="ba-hoja" aria-hidden="true">
+                    <span /><span /><span />
+                    <span /><span /><span />
+                  </div>
+                  <span className="ba-mess m1">Papel<small>Anotaciones</small></span>
+                  <span className="ba-mess m2">Excel<small>Stock y ventas</small></span>
+                  <span className="ba-mess m3">WhatsApp<small>Pedidos</small></span>
                 </div>
-              </div>
-              <div className="ba-line" style={{ left: `${antes * 100}%` }} />
-            </div>
-
-            {/* ACTOS 1–3: Excel → datos → remolino → CRM */}
-            <div
-              className="evo-object"
-              style={{
-                ...marcoStyle,
-                opacity: salirAntes,
-              }}
-            >
-              <div className="obj-head">
-                <span className="obj-tag" style={{ opacity: 1 - remolinar }}>EXCEL</span>
                 <div
-                  className="product-switch"
-                  style={{
-                    opacity: remolinar,
-                    pointerEvents: remolinar > 0.7 ? 'auto' : 'none',
-                  }}
-                  role="group"
-                  aria-label="Elegir producto"
+                  className="ba-card ba-after"
+                  style={{ clipPath: `inset(0 ${100 - antes * 100}% 0 0)` }}
                 >
-                  {(['CRM', 'ERP'] as const).map((item) => (
-                    <button
-                      key={item}
-                      className={producto === item ? 'on' : ''}
-                      aria-pressed={producto === item}
-                      onClick={() => { setProducto(item); setActivo(null); }}
-                    >
-                      {item}
-                    </button>
-                  ))}
+                  <span className="ba-label">DESPUÉS · UN SOLO SISTEMA</span>
+                  <div className="ba-mini-grid">
+                    {modulos[producto].map((f) => (
+                      <div className="ba-mini" key={f.name}>
+                        <strong>{f.name}</strong>
+                        <small>{f.detalle}</small>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="ba-line" style={{ left: `${antes * 100}%` }} />
+              </div>
+
+              {/* ACTOS 1–3: Excel → datos → remolino → CRM */}
+              <div
+                className="evo-object"
+                style={{
+                  ...marcoStyle,
+                  opacity: salirAntes,
+                }}
+              >
+                <div className="obj-head">
+                  <span className="obj-tag" style={{ opacity: 1 - remolinar }}>EXCEL</span>
+                  <div
+                    className="product-switch"
+                    style={{
+                      opacity: remolinar,
+                      pointerEvents: remolinar > 0.7 ? 'auto' : 'none',
+                    }}
+                    role="group"
+                    aria-label="Elegir producto"
+                  >
+                    {(['CRM', 'ERP'] as const).map((item) => (
+                      <button
+                        key={item}
+                        className={producto === item ? 'on' : ''}
+                        aria-pressed={producto === item}
+                        onClick={() => { setProducto(item); setActivo(null); }}
+                      >
+                        {item}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
