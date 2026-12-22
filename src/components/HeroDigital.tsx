@@ -117,7 +117,7 @@ export default function HeroDigital() {
         <div className="container digital-grid">
           <div className="digital-copy">
             <h1 className="hero-stair" aria-label="Digitalizá cualquier proceso de tu negocio">
-              <span>DIGITALIZÁ</span>
+              <span>DIGITALIZA</span>
               <span>CUALQUIER</span>
               <span>PROCESO</span>
               <span className="indent">DE TU</span>
