@@ -14,23 +14,23 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0a0a0b",
-          color: "#f2f2f3",
+          background: "#f1faee",
+          color: "#1d3557",
           padding: 72,
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, letterSpacing: 6, color: "#3d9eaa" }}>
+        <div style={{ display: "flex", fontSize: 28, letterSpacing: 6, color: "#457b9d" }}>
           QUITO · ECUADOR
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 82, fontWeight: 700, lineHeight: 1.05 }}>
             Jonathan Morales
           </div>
-          <div style={{ display: "flex", fontSize: 36, color: "#ff8a3d", marginTop: 24 }}>
+          <div style={{ display: "flex", fontSize: 36, color: "#e63946", marginTop: 24 }}>
             CRM · ERP · Web · Full stack
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#9a9aa2" }}>
+        <div style={{ display: "flex", fontSize: 26, color: "#2a4d6e" }}>
           Digitalizo negocios con software a medida
         </div>
       </div>

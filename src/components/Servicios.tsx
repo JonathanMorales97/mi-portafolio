@@ -45,7 +45,7 @@ export default function Servicios() {
                 splitType="chars"
                 trigger="hover"
                 hoverEffect="wave"
-                accentColor="#ff8a3d"
+                accentColor="#a31f2b"
                 className="card-title"
               />
               <p>{s.texto}</p>

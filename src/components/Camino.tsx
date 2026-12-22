@@ -32,16 +32,16 @@ export default function Camino({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const inicioOpacity = Math.min(1, progreso * 6);
-  const metaOpacity = Math.max(0, Math.min(1, (progreso - 0.82) * 6));
+  const inicioOpacity = Math.min(1, 0.65 + progreso * 3.5);
+  const metaOpacity = Math.max(0, Math.min(1, 0.55 + (progreso - 0.7) * 3.5));
 
   return (
     <div ref={ref} className="camino">
       <svg className="camino-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="camino-fondo" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#0a0a0b" />
-            <stop offset="1" stopColor="#1d1410" stopOpacity="0.25" />
+            <stop offset="0" stopColor="#f1faee" />
+            <stop offset="1" stopColor="#e6394614" stopOpacity="0.25" />
           </linearGradient>
           <clipPath id="camino-recorte" clipPathUnits="userSpaceOnUse">
             <rect x="0" y="0" width="1000" height={progreso * 1000} />

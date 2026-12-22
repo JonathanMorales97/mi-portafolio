@@ -1,16 +1,15 @@
-import Hero from "@/components/Hero";
+import HeroDigital from "@/components/HeroDigital";
 import Servicios from "@/components/Servicios";
 import Proceso from "@/components/Proceso";
 import Contacto from "@/components/Contacto";
 import CrmMockup from "@/components/CrmMockup";
 import Reveal from "@/components/Reveal";
-import HeroZoom from "@/components/HeroZoom";
 import ErpMockup from "@/components/ErpMockup";
 
 export default function Home() {
   return (
     <>
-      <HeroZoom />
+      <HeroDigital />
       <Servicios />
       <section id="demo" className="section container">
         <h2>Así se vería tu CRM</h2>

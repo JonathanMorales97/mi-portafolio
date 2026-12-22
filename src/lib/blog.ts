@@ -66,7 +66,7 @@ function toPost(slug: string, raw: string): Post {
         slug,
         titulo: data.titulo ?? slug,
         resumen: data.resumen ?? "",
-        fecha: data.fecha ?? "",
+        fecha: (data.fecha ?? "").slice(0, 10),
         contenido: data.contenido ?? body,
     };
 }
