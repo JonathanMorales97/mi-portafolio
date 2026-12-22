@@ -26,7 +26,6 @@ const modulos: Record<'CRM' | 'ERP', Fila[]> = {
   ],
 };
 
-
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (k: number) => k * k * (3 - 2 * k);
@@ -37,6 +36,7 @@ export default function HeroDigital() {
   const cur = useRef(0);
   const raf = useRef(0);
   const [s, setS] = useState(0);
+  const [esc, setEsc] = useState(1);
   const [producto, setProducto] = useState<'CRM' | 'ERP'>('CRM');
   const [activo, setActivo] = useState<string | null>(null);
 
@@ -77,20 +77,39 @@ export default function HeroDigital() {
     };
   }, []);
 
-  const fase = (a: number, b: number) => smooth(clamp((s - a) / (b - a)));
+  // Escala global de todo el sistema de coordenadas (34rem = 544px a 16px/rem)
+  useEffect(() => {
+    const medir = () => {
+      const disponible = window.innerWidth - 32;
+      setEsc(Math.min(1, disponible / (34 * 16)));
+    };
+    medir();
+    window.addEventListener('resize', medir);
+    return () => window.removeEventListener('resize', medir);
+  }, []);
 
-  // Pausas entre actos: 0–.10 · .65–.80 · 1.55–1.70 · 2.05–2.15 · 2.60–2.80
+  const fase = (a: number, b: number) => smooth(clamp((s - a) / (b - a)));
   const antes = fase(0.1, 0.65);
   const salirAntes = fase(0.8, 1.0);
   const escribir = fase(1.0, 1.55);
   const separar = fase(1.7, 2.05);
   const remolinar = fase(2.15, 2.45);
 
+  const evolutionStyle = {
+    width: `${34 * esc}rem`,
+    height: `${29 * esc}rem`,
+    minHeight: 0,
+  } as CSSProperties;
+
   const marcoStyle = {
-    width: `${mix(26, 34, remolinar)}rem`,
+    width: `${mix(26, 34, remolinar) * esc}rem`,
+    minHeight: `${26 * esc}rem`,
     transform: `rotate(${-2 * (1 - remolinar)}deg) scale(${mix(0.98, 1, remolinar)})`,
     pointerEvents: salirAntes > 0.5 ? 'auto' : 'none',
   } as CSSProperties;
+
+  const headStyle = { height: `${3.2 * esc}rem` } as CSSProperties;
+  const bodyStyle = { height: `${23 * esc}rem` } as CSSProperties;
 
   return (
     <section ref={ref} id="inicio" className="digital-wrap">
@@ -98,14 +117,14 @@ export default function HeroDigital() {
         <div className="container digital-grid">
           <div className="digital-copy">
             <h1 className="hero-stair" aria-label="Digitalizá cualquier proceso de tu negocio">
-              <span>DIGITALIZA</span>
+              <span>DIGITALIZÁ</span>
               <span>CUALQUIER</span>
               <span>PROCESO</span>
               <span className="indent">DE TU</span>
               <span className="indent accent">NEGOCIO</span>
             </h1>
             <p className="hero-lead">
-              Del papel y el Excel a un sistema hecho a medida para tu negocio.
+              Del papel y el Excel a un sistema hecho a medida para tu negocio. En Quito.
             </p>
             <div className="hero-actions">
               <WhatsappLink className="button button-primary button-chamfer" origin="hero">
@@ -114,96 +133,79 @@ export default function HeroDigital() {
             </div>
           </div>
 
-          <div className="evolution">
-            <div className="evo-scale">
-              {/* ACTO 0: Antes / Después */}
-              <div
-                className="ba-panel"
-                style={{
-                  opacity: 1 - salirAntes,
-                  transform: `translateY(${-24 * salirAntes}px)`,
-                }}
-                aria-hidden="true"
-              >
-                <div className="ba-card ba-before">
-                  <span className="ba-label">ANTES · HERRAMIENTAS SUELTAS</span>
-                  <div className="ba-hoja" aria-hidden="true">
-                    <span /><span /><span />
-                    <span /><span /><span />
-                  </div>
-                  <span className="ba-mess m1">Papel<small>Anotaciones</small></span>
-                  <span className="ba-mess m2">Excel<small>Stock y ventas</small></span>
-                  <span className="ba-mess m3">WhatsApp<small>Pedidos</small></span>
+          <div className="evolution" style={evolutionStyle}>
+            {/* ACTO 0: Antes / Después */}
+            <div
+              className="ba-panel"
+              style={{ opacity: 1 - salirAntes, transform: `translateY(${-24 * salirAntes}px)` }}
+              aria-hidden="true"
+            >
+              <div className="ba-card ba-before">
+                <span className="ba-label">ANTES · HERRAMIENTAS SUELTAS</span>
+                <div className="ba-hoja" aria-hidden="true">
+                  <span /><span /><span /><span /><span /><span />
                 </div>
+                <span className="ba-mess m1">Papel<small>Anotaciones</small></span>
+                <span className="ba-mess m2">Excel<small>Stock y ventas</small></span>
+                <span className="ba-mess m3">WhatsApp<small>Pedidos</small></span>
+              </div>
+              <div className="ba-card ba-after" style={{ clipPath: `inset(0 ${100 - antes * 100}% 0 0)` }}>
+                <span className="ba-label">DESPUÉS · UN SOLO SISTEMA</span>
+                <div className="ba-mini-grid">
+                  {modulos[producto].map((f) => (
+                    <div className="ba-mini" key={f.name}>
+                      <strong>{f.name}</strong>
+                      <small>{f.detalle}</small>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="ba-line" style={{ left: `${antes * 100}%` }} />
+            </div>
+
+            {/* ACTOS 1–3: Excel → filas → remolino → CRM */}
+            <div className="evo-object" style={{ ...marcoStyle, opacity: salirAntes }}>
+              <div className="obj-head" style={headStyle}>
+                <span className="obj-tag" style={{ opacity: 1 - remolinar }}>EXCEL</span>
                 <div
-                  className="ba-card ba-after"
-                  style={{ clipPath: `inset(0 ${100 - antes * 100}% 0 0)` }}
+                  className="product-switch"
+                  style={{ opacity: remolinar, pointerEvents: remolinar > 0.7 ? 'auto' : 'none' }}
+                  role="group"
+                  aria-label="Elegir producto"
                 >
-                  <span className="ba-label">DESPUÉS · UN SOLO SISTEMA</span>
-                  <div className="ba-mini-grid">
-                    {modulos[producto].map((f) => (
-                      <div className="ba-mini" key={f.name}>
-                        <strong>{f.name}</strong>
-                        <small>{f.detalle}</small>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="ba-line" style={{ left: `${antes * 100}%` }} />
-              </div>
-
-              {/* ACTOS 1–3: Excel → datos → remolino → CRM */}
-              <div
-                className="evo-object"
-                style={{
-                  ...marcoStyle,
-                  opacity: salirAntes,
-                }}
-              >
-                <div className="obj-head">
-                  <span className="obj-tag" style={{ opacity: 1 - remolinar }}>EXCEL</span>
-                  <div
-                    className="product-switch"
-                    style={{
-                      opacity: remolinar,
-                      pointerEvents: remolinar > 0.7 ? 'auto' : 'none',
-                    }}
-                    role="group"
-                    aria-label="Elegir producto"
-                  >
-                    {(['CRM', 'ERP'] as const).map((item) => (
-                      <button
-                        key={item}
-                        className={producto === item ? 'on' : ''}
-                        aria-pressed={producto === item}
-                        onClick={() => { setProducto(item); setActivo(null); }}
-                      >
-                        {item}
-                      </button>
-                    ))}
-                  </div>
+                  {(['CRM', 'ERP'] as const).map((item) => (
+                    <button
+                      key={item}
+                      className={producto === item ? 'on' : ''}
+                      aria-pressed={producto === item}
+                      onClick={() => { setProducto(item); setActivo(null); }}
+                    >
+                      {item}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              <div className="obj-body">
+              <div className="obj-body" style={bodyStyle}>
                 {modulos[producto].map((fila, i) => {
                   const base = [0, 1, 2, 3].map((j) =>
                     mix(mix(fila.row[j], fila.chip[j], separar), fila.mod[j], remolinar)
                   );
+                  // Cálculo del remolino en el espacio sin escalar, luego * esc
                   const centroX = mix(26, 34, remolinar) / 2;
                   const centroY = 11.5;
                   const angulo = remolinar * Math.PI * 2;
                   const vx = base[0] + base[2] / 2 - centroX;
                   const vy = base[1] + base[3] / 2 - centroY;
-                  const rx = vx * Math.cos(angulo) - vy * Math.sin(angulo);
-                  const ry = vx * Math.sin(angulo) + vy * Math.cos(angulo);
+                  const x = centroX + vx * Math.cos(angulo) - vy * Math.sin(angulo) - base[2] / 2;
+                  const y = centroY + vx * Math.sin(angulo) + vy * Math.cos(angulo) - base[3] / 2;
                   const revelado = clamp((escribir - i * 0.16) * 4);
 
                   const itemStyle = {
-                    left: `${centroX + rx - base[2] / 2}rem`,
-                    top: `${centroY + ry - base[3] / 2}rem`,
-                    width: `${base[2]}rem`,
-                    height: `${base[3]}rem`,
+                    left: `${x * esc}rem`,
+                    top: `${y * esc}rem`,
+                    width: `${base[2] * esc}rem`,
+                    height: `${base[3] * esc}rem`,
                     transform: `rotate(${remolinar * 360 + i * 20 * Math.sin(remolinar * Math.PI)}deg)`,
                     pointerEvents: remolinar > 0.7 ? 'auto' : 'none',
                   } as CSSProperties;
@@ -220,21 +222,12 @@ export default function HeroDigital() {
                       onClick={() => setActivo(activo === fila.name ? null : fila.name)}
                     >
                       <span className="obj-row">
-                        <span
-                          className="obj-label"
-                          style={{ clipPath: `inset(0 ${100 - revelado * 100}% 0 0)` }}
-                        >
+                        <span className="obj-label" style={{ clipPath: `inset(0 ${100 - revelado * 100}% 0 0)` }}>
                           {fila.name}
                         </span>
-                        <span
-                          className="obj-dash"
-                          style={{ transform: `scaleX(${revelado})`, opacity: 1 - remolinar }}
-                        />
+                        <span className="obj-dash" style={{ transform: `scaleX(${revelado})`, opacity: 1 - remolinar }} />
                       </span>
-                      <span
-                        className="obj-detalle"
-                        style={{ clipPath: `inset(0 ${100 - revelado * 100}% 0 0)` }}
-                      >
+                      <span className="obj-detalle" style={{ clipPath: `inset(0 ${100 - revelado * 100}% 0 0)` }}>
                         {fila.detalle}
                       </span>
                     </button>
