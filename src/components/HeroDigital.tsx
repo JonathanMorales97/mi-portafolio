@@ -39,6 +39,15 @@ export default function HeroDigital() {
   const [esc, setEsc] = useState(1);
   const [producto, setProducto] = useState<'CRM' | 'ERP'>('CRM');
   const [activo, setActivo] = useState<string | null>(null);
+  const [movil, setMovil] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 900px)');
+    const act = () => setMovil(mq.matches);
+    act();
+    mq.addEventListener('change', act);
+    return () => mq.removeEventListener('change', act);
+  }, []);
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -133,6 +142,71 @@ export default function HeroDigital() {
             </div>
           </div>
 
+          {movil ? (
+            <div className="hero-movil">
+              {/* ACTO 0 — Antes / Después apilado */}
+              <div className="m-ba" style={{ opacity: 1 - salirAntes }}>
+                <div className="m-card m-before">
+                  <span className="ba-label">ANTES · HERRAMIENTAS SUELTAS</span>
+                  <div className="m-cuadro">
+                    <span className="m-mess">Papel<small>Anotaciones</small></span>
+                    <span className="m-mess">Excel<small>Stock y ventas</small></span>
+                    <span className="m-mess">WhatsApp<small>Pedidos</small></span>
+                  </div>
+                </div>
+                <div
+                  className="m-card m-after"
+                  style={{ clipPath: `inset(0 ${100 - antes * 100}% 0 0)` }}
+                >
+                  <span className="ba-label">DESPUÉS · UN SOLO SISTEMA</span>
+                  <div className="m-grid">
+                    {modulos[producto].map((f) => (
+                      <div className="m-mini" key={f.name}>
+                        <strong>{f.name}</strong>
+                        <small>{f.detalle}</small>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* ACTOS 1–3 — Hoja en flujo normal, sin posiciones absolutas */}
+              <div className="m-sheet" style={{ opacity: salirAntes }}>
+                <div className="m-head">
+                  <span className="obj-tag" style={{ opacity: 1 - remolinar }}>EXCEL</span>
+                  <div
+                    className="product-switch"
+                    style={{ opacity: remolinar, pointerEvents: remolinar > 0.7 ? 'auto' : 'none' }}
+                    role="group"
+                    aria-label="Elegir producto"
+                  >
+                    {(['CRM', 'ERP'] as const).map((item) => (
+                      <button
+                        key={item}
+                        className={producto === item ? 'on' : ''}
+                        aria-pressed={producto === item}
+                        onClick={() => { setProducto(item); setActivo(null); }}
+                      >
+                        {item}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className={`m-rows${separar > 0.5 ? ' separadas' : ''}`}>
+                  {modulos[producto].map((f, i) => (
+                    <div
+                      className="m-row"
+                      key={f.name}
+                      style={{ opacity: clamp((escribir - i * 0.16) * 4) }}
+                    >
+                      <strong>{f.name}</strong>
+                      <small>{f.detalle}</small>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : (
           <div className="evolution" style={evolutionStyle}>
             {/* ACTO 0: Antes / Después */}
             <div
@@ -142,12 +216,14 @@ export default function HeroDigital() {
             >
               <div className="ba-card ba-before">
                 <span className="ba-label">ANTES · HERRAMIENTAS SUELTAS</span>
-                <div className="ba-hoja" aria-hidden="true">
-                  <span /><span /><span /><span /><span /><span />
+                <div className="ba-cuadro">
+                  <div className="ba-hoja" aria-hidden="true">
+                    <span /><span /><span /><span /><span /><span />
+                  </div>
+                  <span className="ba-mess m1">Papel<small>Anotaciones</small></span>
+                  <span className="ba-mess m2">Excel<small>Stock y ventas</small></span>
+                  <span className="ba-mess m3">WhatsApp<small>Pedidos</small></span>
                 </div>
-                <span className="ba-mess m1">Papel<small>Anotaciones</small></span>
-                <span className="ba-mess m2">Excel<small>Stock y ventas</small></span>
-                <span className="ba-mess m3">WhatsApp<small>Pedidos</small></span>
               </div>
               <div className="ba-card ba-after" style={{ clipPath: `inset(0 ${100 - antes * 100}% 0 0)` }}>
                 <span className="ba-label">DESPUÉS · UN SOLO SISTEMA</span>
@@ -236,6 +312,7 @@ export default function HeroDigital() {
               </div>
             </div>
           </div>
+          )}
         </div>
       </div>
     </section>
