@@ -192,126 +192,138 @@ export default function HeroDigital() {
                     ))}
                   </div>
                 </div>
-                <div className={`m-rows${separar > 0.5 ? ' separadas' : ''}`}>
-                  {modulos[producto].map((f, i) => (
-                    <div
-                      className="m-row"
-                      key={f.name}
-                      style={{ opacity: clamp((escribir - i * 0.16) * 4) }}
-                    >
-                      <strong>{f.name}</strong>
-                      <small>{f.detalle}</small>
-                    </div>
-                  ))}
+                <div className="m-rows">
+                  {modulos[producto].map((f, i) => {
+                    const ang = remolinar * Math.PI * 2 + i * 0.5;
+                    const intensidad = Math.sin(remolinar * Math.PI);
+                    const radio = intensidad * 34;
+                    const x = Math.cos(ang) * radio;
+                    const y = Math.sin(ang) * radio;
+                    const escala = 1 - intensidad * 0.05;
+
+                    return (
+                      <div
+                        className="m-row"
+                        key={f.name}
+                        style={{
+                          opacity: clamp((escribir - i * 0.16) * 4),
+                          transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(remolinar * 360).toFixed(1)}deg) scale(${escala.toFixed(3)})`,
+                        }}
+                      >
+                        <strong>{f.name}</strong>
+                        <small>{f.detalle}</small>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
           ) : (
-          <div className="evolution" style={evolutionStyle}>
-            {/* ACTO 0: Antes / Después */}
-            <div
-              className="ba-panel"
-              style={{ opacity: 1 - salirAntes, transform: `translateY(${-24 * salirAntes}px)` }}
-              aria-hidden="true"
-            >
-              <div className="ba-card ba-before">
-                <span className="ba-label">ANTES · HERRAMIENTAS SUELTAS</span>
-                <div className="ba-cuadro">
-                  <div className="ba-hoja" aria-hidden="true">
-                    <span /><span /><span /><span /><span /><span />
-                  </div>
-                  <span className="ba-mess m1">Papel<small>Anotaciones</small></span>
-                  <span className="ba-mess m2">Excel<small>Stock y ventas</small></span>
-                  <span className="ba-mess m3">WhatsApp<small>Pedidos</small></span>
-                </div>
-              </div>
-              <div className="ba-card ba-after" style={{ clipPath: `inset(0 ${100 - antes * 100}% 0 0)` }}>
-                <span className="ba-label">DESPUÉS · UN SOLO SISTEMA</span>
-                <div className="ba-mini-grid">
-                  {modulos[producto].map((f) => (
-                    <div className="ba-mini" key={f.name}>
-                      <strong>{f.name}</strong>
-                      <small>{f.detalle}</small>
+            <div className="evolution" style={evolutionStyle}>
+              {/* ACTO 0: Antes / Después */}
+              <div
+                className="ba-panel"
+                style={{ opacity: 1 - salirAntes, transform: `translateY(${-24 * salirAntes}px)` }}
+                aria-hidden="true"
+              >
+                <div className="ba-card ba-before">
+                  <span className="ba-label">ANTES · HERRAMIENTAS SUELTAS</span>
+                  <div className="ba-cuadro">
+                    <div className="ba-hoja" aria-hidden="true">
+                      <span /><span /><span /><span /><span /><span />
                     </div>
-                  ))}
+                    <span className="ba-mess m1">Papel<small>Anotaciones</small></span>
+                    <span className="ba-mess m2">Excel<small>Stock y ventas</small></span>
+                    <span className="ba-mess m3">WhatsApp<small>Pedidos</small></span>
+                  </div>
                 </div>
-              </div>
-              <div className="ba-line" style={{ left: `${antes * 100}%` }} />
-            </div>
-
-            {/* ACTOS 1–3: Excel → filas → remolino → CRM */}
-            <div className="evo-object" style={{ ...marcoStyle, opacity: salirAntes }}>
-              <div className="obj-head" style={headStyle}>
-                <span className="obj-tag" style={{ opacity: 1 - remolinar }}>EXCEL</span>
-                <div
-                  className="product-switch"
-                  style={{ opacity: remolinar, pointerEvents: remolinar > 0.7 ? 'auto' : 'none' }}
-                  role="group"
-                  aria-label="Elegir producto"
-                >
-                  {(['CRM', 'ERP'] as const).map((item) => (
-                    <button
-                      key={item}
-                      className={producto === item ? 'on' : ''}
-                      aria-pressed={producto === item}
-                      onClick={() => { setProducto(item); setActivo(null); }}
-                    >
-                      {item}
-                    </button>
-                  ))}
+                <div className="ba-card ba-after" style={{ clipPath: `inset(0 ${100 - antes * 100}% 0 0)` }}>
+                  <span className="ba-label">DESPUÉS · UN SOLO SISTEMA</span>
+                  <div className="ba-mini-grid">
+                    {modulos[producto].map((f) => (
+                      <div className="ba-mini" key={f.name}>
+                        <strong>{f.name}</strong>
+                        <small>{f.detalle}</small>
+                      </div>
+                    ))}
+                  </div>
                 </div>
+                <div className="ba-line" style={{ left: `${antes * 100}%` }} />
               </div>
 
-              <div className="obj-body" style={bodyStyle}>
-                {modulos[producto].map((fila, i) => {
-                  const base = [0, 1, 2, 3].map((j) =>
-                    mix(mix(fila.row[j], fila.chip[j], separar), fila.mod[j], remolinar)
-                  );
-                  // Cálculo del remolino en el espacio sin escalar, luego * esc
-                  const centroX = mix(26, 34, remolinar) / 2;
-                  const centroY = 11.5;
-                  const angulo = remolinar * Math.PI * 2;
-                  const vx = base[0] + base[2] / 2 - centroX;
-                  const vy = base[1] + base[3] / 2 - centroY;
-                  const x = centroX + vx * Math.cos(angulo) - vy * Math.sin(angulo) - base[2] / 2;
-                  const y = centroY + vx * Math.sin(angulo) + vy * Math.cos(angulo) - base[3] / 2;
-                  const revelado = clamp((escribir - i * 0.16) * 4);
+              {/* ACTOS 1–3: Excel → filas → remolino → CRM */}
+              <div className="evo-object" style={{ ...marcoStyle, opacity: salirAntes }}>
+                <div className="obj-head" style={headStyle}>
+                  <span className="obj-tag" style={{ opacity: 1 - remolinar }}>EXCEL</span>
+                  <div
+                    className="product-switch"
+                    style={{ opacity: remolinar, pointerEvents: remolinar > 0.7 ? 'auto' : 'none' }}
+                    role="group"
+                    aria-label="Elegir producto"
+                  >
+                    {(['CRM', 'ERP'] as const).map((item) => (
+                      <button
+                        key={item}
+                        className={producto === item ? 'on' : ''}
+                        aria-pressed={producto === item}
+                        onClick={() => { setProducto(item); setActivo(null); }}
+                      >
+                        {item}
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
-                  const itemStyle = {
-                    left: `${x * esc}rem`,
-                    top: `${y * esc}rem`,
-                    width: `${base[2] * esc}rem`,
-                    height: `${base[3] * esc}rem`,
-                    transform: `rotate(${remolinar * 360 + i * 20 * Math.sin(remolinar * Math.PI)}deg)`,
-                    pointerEvents: remolinar > 0.7 ? 'auto' : 'none',
-                  } as CSSProperties;
+                <div className="obj-body" style={bodyStyle}>
+                  {modulos[producto].map((fila, i) => {
+                    const base = [0, 1, 2, 3].map((j) =>
+                      mix(mix(fila.row[j], fila.chip[j], separar), fila.mod[j], remolinar)
+                    );
+                    // Cálculo del remolino en el espacio sin escalar, luego * esc
+                    const centroX = mix(26, 34, remolinar) / 2;
+                    const centroY = 11.5;
+                    const angulo = remolinar * Math.PI * 2;
+                    const vx = base[0] + base[2] / 2 - centroX;
+                    const vy = base[1] + base[3] / 2 - centroY;
+                    const x = centroX + vx * Math.cos(angulo) - vy * Math.sin(angulo) - base[2] / 2;
+                    const y = centroY + vx * Math.sin(angulo) + vy * Math.cos(angulo) - base[3] / 2;
+                    const revelado = clamp((escribir - i * 0.16) * 4);
 
-                  return (
-                    <button
-                      key={fila.name}
-                      className={`obj-item${activo === fila.name ? ' on' : ''}`}
-                      style={itemStyle}
-                      onMouseEnter={() => setActivo(fila.name)}
-                      onMouseLeave={() => setActivo(null)}
-                      onFocus={() => setActivo(fila.name)}
-                      onBlur={() => setActivo(null)}
-                      onClick={() => setActivo(activo === fila.name ? null : fila.name)}
-                    >
-                      <span className="obj-row">
-                        <span className="obj-label" style={{ clipPath: `inset(0 ${100 - revelado * 100}% 0 0)` }}>
-                          {fila.name}
+                    const itemStyle = {
+                      left: `${x * esc}rem`,
+                      top: `${y * esc}rem`,
+                      width: `${base[2] * esc}rem`,
+                      height: `${base[3] * esc}rem`,
+                      transform: `rotate(${remolinar * 360 + i * 20 * Math.sin(remolinar * Math.PI)}deg)`,
+                      pointerEvents: remolinar > 0.7 ? 'auto' : 'none',
+                    } as CSSProperties;
+
+                    return (
+                      <button
+                        key={fila.name}
+                        className={`obj-item${activo === fila.name ? ' on' : ''}`}
+                        style={itemStyle}
+                        onMouseEnter={() => setActivo(fila.name)}
+                        onMouseLeave={() => setActivo(null)}
+                        onFocus={() => setActivo(fila.name)}
+                        onBlur={() => setActivo(null)}
+                        onClick={() => setActivo(activo === fila.name ? null : fila.name)}
+                      >
+                        <span className="obj-row">
+                          <span className="obj-label" style={{ clipPath: `inset(0 ${100 - revelado * 100}% 0 0)` }}>
+                            {fila.name}
+                          </span>
+                          <span className="obj-dash" style={{ transform: `scaleX(${revelado})`, opacity: 1 - remolinar }} />
                         </span>
-                        <span className="obj-dash" style={{ transform: `scaleX(${revelado})`, opacity: 1 - remolinar }} />
-                      </span>
-                      <span className="obj-detalle" style={{ clipPath: `inset(0 ${100 - revelado * 100}% 0 0)` }}>
-                        {fila.detalle}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <span className="obj-detalle" style={{ clipPath: `inset(0 ${100 - revelado * 100}% 0 0)` }}>
+                          {fila.detalle}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
-          </div>
           )}
         </div>
       </div>
