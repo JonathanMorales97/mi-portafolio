@@ -13,7 +13,7 @@ const ficha = [
 ];
 
 const enlaces = [
-  { texto: " Ver mi Linkedln", url: LINKEDIN_URL, clase: "button button-primary" },
+  { texto: " Ver mi LinkedIn", url: LINKEDIN_URL, clase: "button button-primary" },
   { texto: "Ver mi GitHub", url: GITHUB_URL, clase: "button button-secondary" }
 ]
 
