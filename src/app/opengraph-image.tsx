@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Jonathan Morales — Desarrollador de Aplicaciones Multiplaforma en formación, Quito";
+export const alt = "Jonathan Morales — Desarrollador de Aplicaciones Multiplataforma en formación, Quito";
 
 export default function Image() {
   return new ImageResponse(
@@ -27,7 +27,7 @@ export default function Image() {
             Jonathan Morales
           </div>
           <div style={{ display: "flex", fontSize: 36, color: "#e63946", marginTop: 24 }}>
-            Desarrallodor de Aplicaciones Multiplataforma en formación
+            Desarrollador de Aplicaciones Multiplataforma en formación
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 26, color: "#2a4d6e" }}>
