@@ -24,13 +24,13 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Jonathan Morales | Desarrollador Full Stack en Quito",
+    default: "Jonathan Morales | Desarrollador de Aplicaciones en formación, Quito",
     template: "%s | Jonathan Morales",
   },
   description:
-    "Creo CRM, ERP, páginas web y aplicaciones full stack para digitalizar negocios en Quito, Ecuador.",
+    "Ingeniero en telecomunicaciones y desarrollador de aplicaciones en formación. Busco mi oportunidad como programador, ya sea presencial, en remoto o en el extranjero.",
   keywords: [
-    "desarrollador full stack Quito",
+    "desarrollador de aplicaciones Quito",
     "CRM Ecuador",
     "ERP para negocios",
     "páginas web Quito",
@@ -42,9 +42,9 @@ export const metadata: Metadata = {
     locale: "es_EC",
     url: "/",
     siteName: "Jonathan Morales",
-    title: "Jonathan Morales | Desarrollador Full Stack en Quito",
+    title: "Jonathan Morales | Desarrollador de Aplicaciones en formación, Quito",
     description:
-      "CRM, ERP, páginas web y apps full stack para digitalizar negocios en Quito.",
+      "Ingeniero en telecomunicaciones y desarrollador de aplicaciones en formación. Busco mi oportunidad como programador, ya sea presencial, en remoto o en el extranjero.",
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },

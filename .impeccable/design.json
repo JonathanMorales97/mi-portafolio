@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T00:00:00.000Z",
+  "title": "Design System: Jonathan Morales · Portafolio",
+  "extensions": {
+    "colorMeta": {
+      "rojo-senal": { "role": "primary", "displayName": "Rojo Señal", "canonical": "#e63946", "tonalRamp": ["#3d0d12", "#6b151e", "#a31f2b", "#c92a37", "#e63946", "#ee6b75", "#f4a6ad", "#fbe1e3"] },
+      "rojo-senal-profundo": { "role": "primary", "displayName": "Rojo Señal Profundo", "canonical": "#a31f2b" },
+      "rojo-senal-suave": { "role": "primary", "displayName": "Rojo Señal Suave", "canonical": "#f4a6ad" },
+      "azul-andino": { "role": "secondary", "displayName": "Azul Andino", "canonical": "#457b9d", "tonalRamp": ["#13263a", "#1d3557", "#2a4d6e", "#36698a", "#457b9d", "#6d9bb8", "#a8c6d9", "#e3eef5"] },
+      "azul-andino-hover": { "role": "secondary", "displayName": "Azul Andino Hover", "canonical": "#36698a" },
+      "tinta-marina": { "role": "neutral", "displayName": "Tinta Marina", "canonical": "#1d3557" },
+      "tinta-marina-suave": { "role": "neutral", "displayName": "Tinta Marina Suave", "canonical": "#2a4d6e" },
+      "lienzo-menta": { "role": "neutral", "displayName": "Lienzo Menta", "canonical": "#f1faee" },
+      "superficie": { "role": "neutral", "displayName": "Superficie", "canonical": "#ffffff" },
+      "borde": { "role": "neutral", "displayName": "Borde", "canonical": "#457b9d33" },
+      "borde-fuerte": { "role": "neutral", "displayName": "Borde Fuerte", "canonical": "#457b9d66" },
+      "verde-exito": { "role": "neutral", "displayName": "Verde Éxito", "canonical": "#2f6b4f" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Solo el titular escalonado del hero, Inter 800 en mayúsculas." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de sección (h2) en Fraunces." },
+      "title": { "displayName": "Title", "purpose": "Títulos de tarjetas y pasos en Fraunces." },
+      "body": { "displayName": "Body", "purpose": "Texto general en Inter." },
+      "body-sm": { "displayName": "Body Small", "purpose": "Descripciones de tarjetas y pasos." },
+      "label-caps": { "displayName": "Label Caps", "purpose": "Etiquetas tipo ficha técnica, marquee y banners." },
+      "numeral": { "displayName": "Numeral", "purpose": "Números de paso 01–04." }
+    },
+    "shadows": [
+      { "name": "card-rest", "value": "inset 0 1px 0 #ffffff0d, 0 18px 30px -24px #457b9d33", "purpose": "Tarjetas y pasos en reposo." },
+      { "name": "card-hover", "value": "0 14px 30px -14px #e6394666", "purpose": "Hover de tarjetas y blog." },
+      { "name": "bento-active", "value": "0 28px 60px -20px #1d355733, 0 0 0 1px #e63946", "purpose": "Tarjeta de servicio ampliada." },
+      { "name": "floating-object", "value": "0 24px 60px -40px #1d355766", "purpose": "Marco del hero, teléfono, notas." },
+      { "name": "button-primary-hover", "value": "0 10px 24px -10px #e6394699", "purpose": "Hover del botón primario." },
+      { "name": "input-focus", "value": "0 0 0 3px #e6394626", "purpose": "Anillo de focus de inputs." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Curva principal de entradas y transiciones." },
+      { "name": "reveal", "value": "600ms", "purpose": "Aparición al hacer scroll (translateY 24px)." },
+      { "name": "micro", "value": "160ms", "purpose": "Focus, interruptor, active de botones." },
+      { "name": "stagger-rows", "value": "90ms", "purpose": "Cascada de filas en mockups." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "nav", "value": "700px" },
+      { "name": "md", "value": "900px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Píldora azul para acciones principales (WhatsApp, enviar).",
+      "html": "<button class=\"ds-btn-primary\">Escribirme por WhatsApp</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;padding:.6rem 1.1rem;border-radius:999px;border:0;background:#457b9d;color:#fff;font:600 1rem/1.6 Inter,system-ui,sans-serif;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}.ds-btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px #e6394699}.ds-btn-primary:focus-visible{outline:2px solid #a31f2b;outline-offset:3px}.ds-btn-primary:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Chamfer CTA",
+      "kind": "button",
+      "refersTo": "button-chamfer",
+      "description": "CTA achaflanado exclusivo del hero.",
+      "html": "<button class=\"ds-btn-chamfer\">Hablemos de tu proyecto</button>",
+      "css": ".ds-btn-chamfer{display:inline-flex;align-items:center;padding:.6rem 1.1rem;border:1px solid #36698a;background:#457b9d;color:#fff;font:700 1rem/1.6 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));box-shadow:0 0 0 1px rgba(69,123,157,.35),0 10px 30px -12px rgba(69,123,157,.6);cursor:pointer}.ds-btn-chamfer:hover{background:#36698a}.ds-btn-chamfer:focus-visible{outline:2px solid #a31f2b;outline-offset:3px}.ds-btn-chamfer:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Tarjeta de servicio del bento con título Fraunces y enlace rojo.",
+      "html": "<article class=\"ds-card\"><h3>CRM a medida</h3><p>Clientes, ventas y seguimiento en un solo lugar.</p><a href=\"#\">Quiero esto →</a></article>",
+      "css": ".ds-card{max-width:20rem;background:linear-gradient(145deg,#fff,#f1faee);border:1px solid #457b9d33;border-radius:.75rem;padding:1.5rem;color:#1d3557;font-family:Inter,system-ui,sans-serif;box-shadow:inset 0 1px 0 #ffffff0d,0 18px 30px -24px #457b9d33;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}.ds-card h3{font:700 1.15rem/1.3 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0}.ds-card p{color:#2a4d6e;font-size:.95rem;margin:.5rem 0 0}.ds-card a{display:inline-block;margin-top:1rem;color:#a31f2b;font-weight:600;text-decoration:none}.ds-card:hover{transform:translateY(-6px);border-color:#e63946;box-shadow:0 14px 30px -14px #e6394666}.ds-card a:focus-visible{outline:2px solid #a31f2b;outline-offset:2px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "text-input",
+      "description": "Campo de formulario con label que se tiñe de rojo en focus.",
+      "html": "<label class=\"ds-field\">Nombre<input type=\"text\" placeholder=\"Tu nombre\"></label>",
+      "css": ".ds-field{display:grid;gap:.3rem;font:400 .78rem Inter,system-ui,sans-serif;color:#2a4d6e;max-width:20rem}.ds-field input{background:#fff;color:#1d3557;border:1px solid #457b9d33;border-radius:.375rem;padding:.55rem .75rem;font:inherit;font-size:.85rem;transition:border-color 160ms cubic-bezier(.23,1,.32,1),box-shadow 160ms cubic-bezier(.23,1,.32,1)}.ds-field input::placeholder{color:#2a4d6e}.ds-field input:hover{border-color:#457b9d66}.ds-field input:focus-visible,.ds-field input:focus{outline:none;border-color:#e63946;box-shadow:0 0 0 3px #e6394626}.ds-field:focus-within{color:#e63946}"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Barra sticky sobre lienzo menta.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\">Jonathan Morales</a><nav><a href=\"#\">Servicios</a><a href=\"#\">Proceso</a><a href=\"#\">Contacto</a><a href=\"#\">Blog</a></nav></header>",
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;min-height:4rem;padding:0 1.5rem;background:#f1faeeeb;border-bottom:1px solid #457b9d33;font-family:Inter,system-ui,sans-serif;color:#1d3557}.ds-brand{font-weight:700;color:inherit;text-decoration:none}.ds-nav nav{display:flex;gap:1.25rem;font-size:.95rem}.ds-nav nav a{color:#2a4d6e;text-decoration:none}.ds-nav nav a:hover{color:#e63946}.ds-nav a:focus-visible{outline:2px solid #a31f2b;outline-offset:2px}.ds-nav nav a:active{color:#a31f2b}"
+    },
+    {
+      "name": "Segmented Switch",
+      "kind": "chip",
+      "refersTo": "segmented-switch",
+      "description": "Interruptor CRM/ERP del hero.",
+      "html": "<div class=\"ds-switch\"><button class=\"on\">CRM</button><button>ERP</button></div>",
+      "css": ".ds-switch{display:inline-flex;gap:.5rem;border:1px solid #457b9d33;border-radius:999px;padding:.25rem;font-family:Inter,system-ui,sans-serif}.ds-switch button{border:0;border-radius:999px;padding:.4rem 1.1rem;background:transparent;color:#2a4d6e;font:inherit;cursor:pointer;transition:background-color 160ms cubic-bezier(.23,1,.32,1),color 160ms cubic-bezier(.23,1,.32,1)}.ds-switch button.on{background:#457b9d;color:#fff}.ds-switch button:hover:not(.on){color:#1d3557}.ds-switch button:focus-visible{outline:2px solid #a31f2b;outline-offset:2px}.ds-switch button:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Product Mockup",
+      "kind": "custom",
+      "refersTo": "mock-window",
+      "description": "Ventana falsa de CRM/ERP con datos ilustrativos.",
+      "html": "<div class=\"ds-mock\"><aside><b>CRM</b><span class=\"on\">Clientes</span><span>Ventas</span></aside><div class=\"ds-mock-main\"><strong>Clientes</strong><div class=\"ds-row\"><span>Ana Pérez</span><em>Activo</em></div><div class=\"ds-row\"><span>Carlos Ruiz</span><em>Activo</em></div></div></div>",
+      "css": ".ds-mock{display:grid;grid-template-columns:8rem 1fr;max-width:28rem;background:#fff;border:1px solid #457b9d66;border-radius:1rem;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#1d3557}.ds-mock aside{display:flex;flex-direction:column;gap:.5rem;padding:1.25rem 1rem;border-right:1px solid #457b9d33;font-size:.85rem;color:#2a4d6e}.ds-mock aside b{color:#a31f2b}.ds-mock aside .on{background:#e6394640;color:#a31f2b;border-radius:.4rem;padding:.35rem .5rem}.ds-mock-main{padding:1.25rem}.ds-row{display:flex;justify-content:space-between;padding:.55rem .25rem;border-bottom:1px solid #457b9d33;font-size:.85rem}.ds-row em{font-style:normal;color:#e63946;font-size:.7rem}.ds-row:hover{background:#f1faee}.ds-mock:focus-visible{outline:2px solid #a31f2b}.ds-row:active{background:#457b9d14}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Taller a Medida",
+    "overview": "El sitio es el banco de trabajo de un desarrollador que arma tu sistema frente a ti. Lo que llega desordenado (papel, Excel, pedidos por WhatsApp) se ordena en piezas limpias y conectadas: filas, módulos y tableros. La interfaz no vende un SaaS genérico, sino el oficio de construir a medida. Por eso las demos de CRM y ERP, el hero que transforma el Excel y el teléfono que se llena mientras escribes son el corazón visual del sitio.\n\nEl tono es cercano y práctico, sobre un lienzo claro con un leve tinte menta (`lienzo-menta`) y tinta azul marino profunda (`tinta-marina`) en vez de negro. El color se usa con intención: el **Rojo Señal** marca lo que importa (acentos, estados, el \"NEGOCIO\" del titular) y el **Azul Andino** carga la acción y la confianza (botones, interruptores). Fraunces pone la voz humana y editorial en los títulos de sección, mientras Inter en mayúsculas pesadas da al hero una presencia de cartel de obra.\n\nEl movimiento cuenta la transformación: aparece al hacer scroll, guía el antes/después y se apaga por completo con `prefers-reduced-motion`.",
+    "keyCharacteristics": [
+      "Lienzo menta claro con tinta azul marino; nunca negro puro.",
+      "Rojo para señalar, azul para actuar: los dos acentos no intercambian roles.",
+      "Display en Inter 800 en mayúsculas y escalonado; títulos de sección y de tarjeta en Fraunces.",
+      "Superficies blancas con bordes azulados translúcidos y sombras difusas de tono marino.",
+      "Mockups de producto (CRM, ERP, teléfono) como ilustración principal en lugar de fotografía."
+    ],
+    "rules": [
+      { "name": "The Señal y Acción Rule", "body": "El rojo nunca rellena un botón y el azul nunca marca un error. El rojo señala; el azul actúa.", "section": "colors" },
+      { "name": "The Tinta, no Negro Rule", "body": "El texto usa `tinta-marina` o `tinta-marina-suave`; prohibido #000 y grises neutros.", "section": "colors" },
+      { "name": "The Dos Voces Rule", "body": "Fraunces habla en los títulos de sección y tarjeta; Inter habla en todo lo demás, incluido el hero. No hay una tercera familia: el monospace solo aparece dentro de un icono SVG.", "section": "typography" },
+      { "name": "The Sombra con Tinta Rule", "body": "Ninguna sombra es negra ni gris neutra: se tiñen de `tinta-marina`, `azul-andino` o `rojo-senal`, y siempre llevan spread negativo.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** usar `lienzo-menta` (#f1faee) de fondo y `tinta-marina` (#1d3557) para el texto.",
+      "**Do** reservar Azul Andino (#457b9d) para botones e interruptores activos, con texto blanco.",
+      "**Do** usar Rojo Señal Profundo (#a31f2b) para cualquier texto rojo; el #e63946 queda para trazos, bordes y fondos de acento.",
+      "**Do** poner los títulos de sección y de tarjeta en Fraunces y todo lo demás en Inter.",
+      "**Do** mostrar el producto con mockups de interfaz construidos en HTML/SVG antes que con fotografía de stock.",
+      "**Do** dar a cada animación su versión con `prefers-reduced-motion` que la desactive.",
+      "**Do** marcar como ilustrativos los datos de los mockups; nunca presentarlos como métricas reales."
+    ],
+    "donts": [
+      "**Don't** rellenar botones con rojo ni usar azul para errores.",
+      "**Don't** usar negro puro, grises neutros ni sombras negras.",
+      "**Don't** usar el chaflán fuera del CTA del hero.",
+      "**Don't** agregar una tercera familia tipográfica.",
+      "**Don't** usar bordes discontinuos ni rotaciones fuera de la representación del \"antes\".",
+      "**Don't** escribir colores en hexadecimal dentro de los componentes cuando existe la variable en `:root`."
+    ]
+  }
+}

@@ -2076,3 +2076,47 @@ main,
     gap: .3rem;
   }
 }
+
+/* Sobre mí: texto a la izquierda, ficha a la derecha */
+.sobre-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+  margin-top: 2rem;
+}
+
+.sobre-texto {
+  max-width: 60ch;
+}
+
+.sobre-texto p + p {
+  margin-top: 1rem;
+}
+
+.sobre-texto .hero-actions {
+  margin-top: 1.5rem;
+}
+
+.sobre-ficha {
+  display: grid;
+  gap: 1rem;
+}
+
+.sobre-ficha dt {
+  color: var(--accent-deep);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.sobre-ficha dd {
+  margin: .15rem 0 0;
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  .sobre-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

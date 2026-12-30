@@ -23,20 +23,20 @@ Combinación de cercanía local y trato directo con el desarrollador, junto con 
 - El sitio se consume principalmente en español (`lang="es"`), desde Quito y Ecuador.
 - Los visitantes evalúan servicios, ven cómo se vería un CRM/ERP, revisan el proceso de 4 pasos y contactan por WhatsApp o formulario.
 - WhatsApp es el canal principal de conversión (`https://wa.me/593984482721`); el formulario es el canal alternativo y envía correos con Resend a `jona_emt@hotmail.com` (configurable con `CONTACT_TO_EMAIL` y `RESEND_API_KEY`).
-- El blog se alimenta de archivos Markdown en `content/blog`; TinaCMS administra las colecciones `proyectos` y `blog` en `content/`.
+- El blog se alimenta de archivos Markdown en `content/blog`; TinaCMS define las colecciones `proyectos` (`content/proyectos`) y `blog` (`content/blog`), pero hoy solo existe contenido en `content/blog`.
 - Stack: Next.js 16 (App Router), React 19, TinaCMS, Resend y GSAP.
 
 ## Capabilities and Constraints
 
 - Servicios ofrecidos: CRM a medida, ERP para el negocio, páginas web, apps full stack y digitalización.
-- Secciones de la home: hero tipo CRT con retrato halftone, servicios en bento, demo CRM, demo ERP, proceso de 4 pasos y contacto.
+- Secciones de la home: hero con scroll que transforma el "antes" (papel, Excel, WhatsApp) en un sistema CRM/ERP con interruptor; marquee de servicios; servicios en bento; demo CRM; demo ERP; proceso de 4 pasos sobre un camino; y contacto.
+- Navegación: Servicios, Proceso, Contacto y Blog. Bajo 700px los enlaces se ocultan sin menú alternativo.
 - El formulario de contacto pide nombre, negocio, correo, servicio y mensaje; incluye honeypot anti-bots, validación y confirmación de envío. Un mockup de teléfono refleja los datos mientras se escriben.
-- El contenido de ejemplo no es evidencia verificada: el caso `Sistema de inventario para ferretería` y su resultado (`Redujo 10 horas semanales de trabajo manual`) son ilustrativos/placeholder y no deben presentarse como prueba real mientras no haya datos confirmados.
+- No hay casos de proyecto publicados: `content/proyectos` no existe en el repositorio y la home no tiene sección de proyectos (decisión abierta: si se agregan casos, deben ser reales y verificados).
 - Las métricas y datos de los mockups CRM/ERP (clientes, ventas, conversión, stock, utilidad, etc.) son ilustrativos y solo sirven como demostración visual.
-- La descripción de perfil del hero es un placeholder pendiente ("Aquí escribes tu pequeña descripción de perfil.").
-- El enlace `/#proyectos` del navbar no tiene una sección correspondiente en la home actual (decisión abierta).
+- La home no presenta a Jonathan como persona (sin foto, biografía ni descripción de perfil); el hero habla solo del servicio (decisión abierta).
 - No hay precios, testimonios, casos verificados ni métricas reales confirmadas; no inventarlos.
-- El blog usa `content/blog`; `content/posts/hello-world.md` es contenido de plantilla de TinaCMS y no se muestra en la ruta de blog.
+- El blog usa `content/blog` y tiene un solo artículo publicado.
 
 ## Brand Commitments
 
@@ -47,10 +47,9 @@ Combinación de cercanía local y trato directo con el desarrollador, junto con 
 
 ## Evidence on Hand
 
-- `content/proyectos/Sistema-de-inventario-para-ferreteria.md`: caso de ejemplo/placeholder, no verificado.
 - `content/blog/digitalizar-un-negocio-en-quito.md`: artículo de blog existente.
 - Mockups CRM y ERP en la home: demostración visual con datos ilustrativos.
-- Ausencias confirmadas: sin testimonios, precios, casos verificados ni métricas reales; no fabricar ninguno.
+- Ausencias confirmadas: sin testimonios, precios, casos de proyecto, foto o biografía ni métricas reales; no fabricar ninguno.
 
 ## Product Principles
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 const links = [
+  { href: "/#sobre-mi", label: "Sobre mí" },
   { href: "/#servicios", label: "Servicios" },
   { href: "/#proceso", label: "Proceso" },
   { href: "/#contacto", label: "Contacto" },
