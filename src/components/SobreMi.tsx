@@ -3,7 +3,7 @@ import { GITHUB_URL, LINKEDIN_URL } from "@/lib/contacto";
 
 // Para actualizar tu ficha, cambia solo estos textos.
 const ficha = [
-  { dato: "Estudio ahora", valor: "Desarrollo de Aplicaciones Multiplataforma, en el Centro de Formacion Profesional CCC en Madrid, España (desde septiembre de 2026)" },
+  { dato: "Estudio ahora", valor: "Desarrollo de Aplicaciones Multiplataforma, en el Centro de Formación Profesional CCC en Madrid, España (desde septiembre de 2026)" },
   { dato: "Título", valor: "Ingeniero en Telecomunicaciones, Universidad Tecnológica Israel (2023)" },
   { dato: "Nivel básico", valor: "SQL, Java, Flutter y Dart" },
   { dato: "Practicando", valor: "C#, con ejercicios publicados en GitHub" },
